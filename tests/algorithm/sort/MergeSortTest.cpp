@@ -2,7 +2,7 @@
 
 #include "XLWS_DS/algorithm/Sort/mergeSort.hpp"
 
-int main(void)  
+int main(void)
 {
     int arr[] = {5, 2, 8, 1, 3, 6};
 

@@ -65,7 +65,7 @@ namespace xlws
 
         if (distance <= 1)
             return;
-        
+
         RandomIt mid = first + distance / 2;
 
         // 将区间 [first, last) 分成 [first, mid) 和 [mid, last)

@@ -270,13 +270,13 @@ public:
             ptr_ -= n;
             return *this;
         }
-        
+
         reference operator[](difference_type n) const
         {
             return ptr_[n];
         }
     private:
-        pointer ptr_;    
+        pointer ptr_;
     };
 
     iterator begin() { return iterator(data_); }
@@ -286,7 +286,7 @@ private:
     T* data_ = nullptr;
     std::size_t capacity_ = 0;
     std::size_t size_ = 0;
-    
+
 };
 
 }

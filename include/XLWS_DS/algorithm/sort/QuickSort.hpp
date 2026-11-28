@@ -14,7 +14,7 @@ namespace xlws
         void choosePivotRandomly(RandomIt first, RandomIt last)
         {
             using DifferenceType = typename std::iterator_traits<RandomIt>::difference_type;
-            
+
             static std::mt19937 gen(std::random_device{}());
 
             std::uniform_int_distribution<DifferenceType> dist(0, last - first - 1);
@@ -58,7 +58,7 @@ namespace xlws
                     ++i;
                 }
             }
-            
+
             return {first + lo, first + hi + 1};
         }
     }

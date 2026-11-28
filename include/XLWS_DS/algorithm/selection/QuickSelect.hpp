@@ -58,7 +58,7 @@ namespace xlws
         {
             RandomIt split = detail::partition(first + lo, first + hi + 1, cmp);
             DifferenceType j = split - first;
-            
+
             if (j < k)
             {
                 lo = j + 1;

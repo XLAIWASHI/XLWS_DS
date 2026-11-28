@@ -14,7 +14,7 @@ namespace xlws
                 return nullptr;
             // operator new 是全局底层函数，不调用构造函数，返回void*；前面加::是明确告诉编译器
             // 要用最顶层的全局 operator new
-            return static_cast<T*>(::operator new(n * sizeof(T)));   
+            return static_cast<T*>(::operator new(n * sizeof(T)));
         }
 
         template <typename T, typename... Args>
@@ -25,7 +25,7 @@ namespace xlws
             // forward 的作用是，保持参数原本的属性；左值进去，还是左值；右值进去，还是右值
             ::new (static_cast<void*>(p)) T(std::forward<Args>(args)...);
         }
-        
+
         template <typename T>
         void destroy(T* p) noexcept // 清除对象
         {
