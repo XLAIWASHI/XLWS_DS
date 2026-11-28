@@ -1,6 +1,8 @@
 #pragma once
 
 #include <utility>
+#include <cassert>
+#include <cstddef>
 #include <functional>
 
 #include "XLWS_DS/data_structure/Vector.hpp"
@@ -29,9 +31,19 @@ public:
             sink(0);
     }
 
-    T& top() { return data_[0]; }
-    const T& top() const { return data_[0]; }
-    bool empty() { return data_.empty(); }
+    T& top()
+    {
+        assert(!empty());
+        return data_[0];
+    }
+
+    const T& top() const
+    {
+        assert(!empty());
+        return data_[0];
+    }
+
+    bool empty() const { return data_.empty(); }
     std::size_t size() const { return data_.size(); }
 
 
@@ -57,7 +69,7 @@ private:
             std::size_t j = 2 * index + 1;
             if (j + 1 < n && cmp_(data_[j], data_[j + 1]))
                 ++j;
-            if (!cmp_(data_[j], data_[index]))
+            if (!cmp_(data_[index], data_[j]))
                 break;
             xlws::swap(data_[j], data_[index]);
             index = j;
